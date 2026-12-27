@@ -9,6 +9,7 @@ import BlogPage from './pages/blog/blog';
 import BlogPostPage from './pages/blogpost/blogpost';
 import ProjectsPage from './pages/projects/projects';
 import ContactPage from './pages/contact/contact';
+import NotFoundPage from './pages/notfound/notfound';
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <Footer />

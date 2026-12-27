@@ -1,31 +1,34 @@
 import React from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import { BookOpen, Github } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
 import { projects } from '../../data/projects';
+import ProjectBanner from '../../components/project-banner/project-banner';
+import { usePageMeta } from '../../hooks/use-page-meta';
 import './projects.css';
 
 const ProjectsPage = () => {
+  usePageMeta({
+    title: 'Projects',
+    description: 'Open-source projects by Yash Lathiya, including Side-Kick, a zero-config API sidecar proxy written in Go.',
+    path: '/projects',
+  });
+
   return (
     <div className="projects-page">
       <div className="container">
         <div className="projects-header">
           <h1>Projects</h1>
           <p className="projects-subtitle">
-            A collection of projects showcasing my work in backend development, system design, and performance optimization
+            Open-source projects in backend development and system design. The code for each one is on GitHub.
           </p>
         </div>
 
         <div className="projects-grid-page">
           {projects.map(project => (
             <Card key={project.id} className="project-card-page">
-              <div className="project-image-page">
-                <img src={project.image} alt={project.name} />
-                {project.featured && (
-                  <Badge className="featured-badge">Featured</Badge>
-                )}
-              </div>
+              <ProjectBanner project={project} size="lg" />
               <CardHeader>
                 <CardTitle className="project-title-page">{project.name}</CardTitle>
                 <CardDescription className="project-description-page">
@@ -33,6 +36,11 @@ const ProjectsPage = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent>
+                <ul className="project-highlights">
+                  {project.highlights.map(highlight => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
                 <div className="project-tech-stack">
                   {project.techStack.map(tech => (
                     <Badge key={tech} variant="secondary">{tech}</Badge>
@@ -47,11 +55,11 @@ const ProjectsPage = () => {
                       </a>
                     </Button>
                   )}
-                  {project.liveUrl && (
+                  {project.articleUrl && (
                     <Button asChild size="sm">
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="mr-2" size={16} />
-                        Live Demo
+                      <a href={project.articleUrl} target="_blank" rel="noopener noreferrer">
+                        <BookOpen className="mr-2" size={16} />
+                        Read Article
                       </a>
                     </Button>
                   )}

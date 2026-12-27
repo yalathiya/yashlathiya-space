@@ -1,0 +1,75 @@
+.project-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.18), transparent 55%),
+    linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+  overflow: hidden;
+}
+
+.project-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+.project-banner-md {
+  height: 180px;
+}
+
+.project-banner-lg {
+  height: 220px;
+}
+
+.project-banner-icon {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  color: var(--color-primary);
+}
+
+.project-banner-lg .project-banner-icon {
+  width: 88px;
+  height: 88px;
+}
+
+.project-banner-extras {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.project-banner-extra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.project-banner-extra svg {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.project-card:hover .project-banner-icon,
+.project-card-page:hover .project-banner-icon {
+  transform: scale(1.06);
+}
+
+.project-banner-icon {
+  transition: transform 0.3s ease;
+}

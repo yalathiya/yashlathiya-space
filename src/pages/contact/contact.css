@@ -50,7 +50,7 @@
 .location-icon {
   width: 48px;
   height: 48px;
-  color: #00d4ff;
+  color: var(--color-primary-text);
   margin: 0 auto 1rem;
 }
 
@@ -64,6 +64,12 @@
   font-size: 1.125rem;
   color: #6b6b6b;
   line-height: 1.7;
+}
+
+.contact-intro .contact-location {
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
 }
 
 .contact-methods {
@@ -104,7 +110,7 @@
 .method-icon svg {
   width: 28px;
   height: 28px;
-  color: #00d4ff;
+  color: var(--color-primary-text);
 }
 
 .method-info h3 {
@@ -191,7 +197,7 @@
 
 .interests-content li::before {
   content: '•';
-  color: #00d4ff;
+  color: var(--color-primary-text);
   font-weight: bold;
   display: inline-block;
   width: 1em;

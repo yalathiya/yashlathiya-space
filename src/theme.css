@@ -5,6 +5,9 @@
   --color-primary: #00d4ff;
   --color-primary-dark: #0099cc;
   --color-primary-light: #00f0ff;
+  /* Darker primary for text and buttons on light backgrounds (contrast above 4.5:1) */
+  --color-primary-text: #00758f;
+  --color-primary-text-dark: #005a70;
   
   /* Secondary Colors */
   --color-secondary: #0f3460;
@@ -36,7 +39,7 @@
   --color-code-text: #abb2bf;
   
   /* Gradient Colors */
-  --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #0f3460 100%);
+  --gradient-primary: linear-gradient(135deg, #0089ab 0%, #0f3460 100%);
   --gradient-accent: linear-gradient(135deg, #00d4ff 0.05, #ff6b6b 0.05);
   
   /* Shadow Colors (with opacity) */

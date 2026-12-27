@@ -5,9 +5,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../..
 import { Badge } from '../../components/ui/badge';
 import { Input } from '../../components/ui/input';
 import { blogPosts } from '../../data/blogPosts';
+import { usePageMeta } from '../../hooks/use-page-meta';
 import './blog.css';
 
 const BlogPage = () => {
+  usePageMeta({
+    title: 'Blog',
+    description: 'Articles by Yash Lathiya on databases, system design and backend development.',
+    path: '/blog',
+  });
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState(null);
 
@@ -36,6 +43,7 @@ const BlogPage = () => {
           <Input
             type="text"
             placeholder="Search articles..."
+            aria-label="Search articles"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="search-input"

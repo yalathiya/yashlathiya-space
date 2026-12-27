@@ -95,7 +95,7 @@
 }
 
 .blog-item-title:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .blog-item-excerpt {
@@ -123,7 +123,7 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   transition: gap 0.3s ease;
 }
 
