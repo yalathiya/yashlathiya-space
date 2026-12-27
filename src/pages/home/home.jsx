@@ -1,24 +1,26 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Code, Database, Server, Layers } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
 import { profileData } from '../../data/profileData';
 import { blogPosts } from '../../data/blogPosts';
 import { projects } from '../../data/projects';
+import { skillGroups } from '../../data/experience';
+import Experience from '../../components/experience/experience';
+import ProjectBanner from '../../components/project-banner/project-banner';
+import { usePageMeta } from '../../hooks/use-page-meta';
 import './home.css';
 
 const HomePage = () => {
   const featuredPosts = blogPosts.filter(post => post.published).slice(0, 3);
   const featuredProjects = projects.filter(project => project.featured).slice(0, 3);
 
-  const interestIcons = {
-    'Low Latency Data Communication': Server,
-    'Database Internals': Database,
-    'System Design': Layers,
-    'Backend Development': Code,
-  };
+  usePageMeta({
+    description: 'Yash Lathiya, software engineer in Ahmedabad. Builds backend systems with C#, ASP.NET Core, MySQL and Redis.',
+    path: '/',
+  });
 
   return (
     <div className="home-page">
@@ -29,12 +31,19 @@ const HomePage = () => {
             <h1 className="hero-title">{profileData.name}</h1>
             <p className="hero-subtitle">{profileData.title}</p>
             <p className="hero-tagline">{profileData.tagline}</p>
+            <p className="hero-stack">{profileData.stack} · {profileData.location}</p>
             <div className="hero-actions">
               <Button asChild size="lg" className="cta-button">
                 <Link to="/projects">
                   View Projects
                   <ArrowRight className="ml-2" />
                 </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href={profileData.resumeUrl} target="_blank" rel="noopener noreferrer">
+                  <Download className="mr-2" />
+                  Resume
+                </a>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link to="/contact">Get in Touch</Link>
@@ -44,25 +53,31 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Interests Section */}
-      <section className="interests-section">
+      {/* Skills Section */}
+      <section className="skills-section">
         <div className="container">
-          <h2 className="section-title">Areas of Expertise</h2>
-          <div className="interests-grid">
-            {profileData.interests.map((interest) => {
-              const IconComponent = interestIcons[interest] || Code;
-              return (
-                <Card key={interest} className="interest-card">
-                  <CardContent className="interest-content">
-                    <IconComponent className="interest-icon" />
-                    <h3>{interest}</h3>
-                  </CardContent>
-                </Card>
-              );
-            })}
+          <h2 className="section-title">Skills</h2>
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <Card key={group.name} className="skill-card">
+                <CardContent className="skill-content">
+                  <h3>
+                    <span className="skill-icon"><group.icon aria-hidden="true" /></span>
+                    {group.name}
+                  </h3>
+                  <div className="tech-stack">
+                    {group.items.map((item) => (
+                      <Badge key={item} variant="secondary">{item}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
+
+      <Experience />
 
       {/* Featured Projects Section */}
       <section className="featured-section">
@@ -79,9 +94,7 @@ const HomePage = () => {
           <div className="projects-grid">
             {featuredProjects.map((project) => (
               <Card key={project.id} className="project-card">
-                <div className="project-image">
-                  <img src={project.image} alt={project.name} />
-                </div>
+                <ProjectBanner project={project} />
                 <CardHeader>
                   <CardTitle>{project.name}</CardTitle>
                   <CardDescription>{project.description}</CardDescription>
@@ -92,6 +105,9 @@ const HomePage = () => {
                       <Badge key={tech} variant="secondary">{tech}</Badge>
                     ))}
                   </div>
+                  <a className="project-code-link" href={project.github} target="_blank" rel="noopener noreferrer">
+                    View code on GitHub <ArrowRight size={16} />
+                  </a>
                 </CardContent>
               </Card>
             ))}

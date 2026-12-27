@@ -44,6 +44,8 @@ const Header = () => {
           size="icon"
           className="menu-toggle"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMenuOpen}
         >
           {isMenuOpen ? <X /> : <Menu />}
         </Button>

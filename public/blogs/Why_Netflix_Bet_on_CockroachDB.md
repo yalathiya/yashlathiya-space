@@ -5,7 +5,7 @@ SQL semantics.
 
 Cockroach Labs became the middle ground: distributed, strongly
 consistent, transactional, and still SQL. Under the hood, it shards data
-into 64MB ranges, replicates each range three times, and uses Raft
+into ranges of up to 512MB, replicates each range three times, and uses Raft
 consensus to commit writes only after majority agreement. Every range
 has a leaseholder for coordination, and follower replicas ensure reads
 stay local to users worldwide.

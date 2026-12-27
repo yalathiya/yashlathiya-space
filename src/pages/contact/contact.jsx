@@ -3,9 +3,16 @@ import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { Card, CardContent } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { profileData } from '../../data/profileData';
+import { usePageMeta } from '../../hooks/use-page-meta';
 import './contact.css';
 
 const ContactPage = () => {
+  usePageMeta({
+    title: 'Contact',
+    description: 'Contact Yash Lathiya by email, LinkedIn or GitHub about backend roles and projects.',
+    path: '/contact',
+  });
+
   const contactMethods = [
     {
       icon: Github,
@@ -26,7 +33,7 @@ const ContactPage = () => {
       label: 'Email',
       value: profileData.social.email,
       link: `mailto:${profileData.social.email}`,
-      color: '#00d4ff'
+      color: '#00758f'
     }
   ];
 
@@ -46,6 +53,7 @@ const ContactPage = () => {
               <div className="contact-intro">
                 <MapPin className="location-icon" />
                 <h2>Let's Connect</h2>
+                <p className="contact-location">{profileData.location}</p>
                 <p>
                   Whether you have a question, want to discuss a project, or just want to say hi,
                   feel free to reach out through any of these channels.
@@ -101,7 +109,7 @@ const ContactPage = () => {
               <CardContent className="availability-content">
                 <h3>Availability</h3>
                 <p>
-                  I'm currently open to freelance opportunities and interesting projects.
+                  I'm open to conversations about backend roles, freelance work and interesting projects.
                   I typically respond within 24-48 hours.
                 </p>
               </CardContent>
@@ -111,7 +119,7 @@ const ContactPage = () => {
               <CardContent className="interests-content">
                 <h3>Interested In</h3>
                 <ul>
-                  <li>Backend Development Projects</li>
+                  <li>Backend Development</li>
                   <li>System Design Consulting</li>
                   <li>Database Optimization</li>
                   <li>Technical Writing & Speaking</li>

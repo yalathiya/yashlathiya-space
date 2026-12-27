@@ -8,6 +8,7 @@ import rehypeRaw from 'rehype-raw';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { blogPosts } from '../../data/blogPosts';
+import { usePageMeta } from '../../hooks/use-page-meta';
 import './blogpost.css';
 import 'highlight.js/styles/atom-one-dark.css';
 
@@ -17,6 +18,12 @@ const BlogPostPage = () => {
   const [loading, setLoading] = useState(true);
 
   const post = blogPosts.find(p => p.id === slug);
+
+  usePageMeta({
+    title: post ? post.title : 'Article not found',
+    description: post ? post.excerpt : undefined,
+    path: `/blog/${slug}`,
+  });
 
   useEffect(() => {
     if (post) {

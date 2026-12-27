@@ -1,42 +1,37 @@
+import { Activity, ArrowLeftRight, Gauge, Network, Radio, ShieldCheck } from 'lucide-react';
+
+// icon is the large picture on the card; extraIcons are the smaller ones beside it.
 export const projects = [
   {
-    id: "distributed-cache",
-    name: "Distributed Cache System",
-    description: "A high-performance distributed caching system built with Redis and Go, supporting consistent hashing and automatic failover.",
-    techStack: ["Go", "Redis", "Docker", "Kubernetes"],
-    github: "https://github.com/yalathiy/distributed-cache",
-    liveUrl: null,
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=600&fit=crop",
+    id: "side-kick",
+    name: "Side-Kick",
+    icon: Network,
+    extraIcons: [ShieldCheck, Gauge, Activity],
+    description: "A zero-config API sidecar proxy written in Go. It runs in front of a backend service and adds rate limiting, request tracing, structured logs and metrics without changes to the service's code.",
+    highlights: [
+      "Token bucket rate limiting per IP address",
+      "Prometheus metrics and a health endpoint",
+      "Live dashboard for traffic, latency and status codes",
+      "Unit and integration tests, including concurrency safety"
+    ],
+    techStack: ["Go", "Chi", "Prometheus"],
+    github: "https://github.com/yalathiya/Side-Kick",
+    articleUrl: null,
     featured: true
   },
   {
-    id: "realtime-analytics",
-    name: "Real-time Analytics Pipeline",
-    description: "Stream processing pipeline for real-time analytics using Apache Kafka, processing millions of events per second with low latency.",
-    techStack: ["Kafka", "Python", "ClickHouse", "Grafana"],
-    github: "https://github.com/yalathiy/realtime-analytics",
-    liveUrl: null,
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
+    id: "server-client-communication",
+    name: "Server-Client Communication Strategies",
+    icon: ArrowLeftRight,
+    extraIcons: [Radio, Network],
+    description: "Examples of the ways a server and a frontend can exchange data, with an article that compares them and helps you choose.",
+    highlights: [
+      "REST APIs, MVC, WebSocket and Server-Sent Events",
+      "Polling, pushing and Web Workers"
+    ],
+    techStack: ["REST", "WebSocket", "SSE", "JavaScript"],
+    github: "https://github.com/yalathiya/Server-Client-Communication-Strategies",
+    articleUrl: "https://medium.com/@yash_l/the-right-approach-to-connect-server-frontend-api-websocket-sse-more-45e15e010430",
     featured: true
-  },
-  {
-    id: "database-profiler",
-    name: "Database Query Profiler",
-    description: "A tool for profiling and analyzing database query performance with detailed execution plans and recommendations.",
-    techStack: ["Node.js", "PostgreSQL", "React", "D3.js"],
-    github: "https://github.com/yalathiy/db-profiler",
-    liveUrl: "https://db-profiler-demo.com",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
-    featured: true
-  },
-  {
-    id: "api-gateway",
-    name: "Lightweight API Gateway",
-    description: "A fast, lightweight API gateway with rate limiting, authentication, and request routing capabilities.",
-    techStack: ["Rust", "Redis", "PostgreSQL", "Docker"],
-    github: "https://github.com/yalathiy/api-gateway",
-    liveUrl: null,
-    image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop",
-    featured: false
   }
 ];
